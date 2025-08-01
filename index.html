@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>气象科普网 - 探索天气的奥秘</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#36BFFA',
+                        accent: '#0FC6C2',
+                        dark: '#1D2939',
+                        light: '#F9FAFB'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .card-hover {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full bg-white/90 backdrop-blur-sm shadow-sm z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <i class="fa fa-cloud text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-primary">气象科普网</span>
+            </div>
+            
+            <!-- 桌面导航 -->
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#home" class="nav-link text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#knowledge" class="nav-link text-gray-700 hover:text-primary transition-colors">科普知识</a>
+                <a href="#policies" class="nav-link text-gray-700 hover:text-primary transition-colors">政策会议</a>
+                <a href="#data" class="nav-link text-gray-700 hover:text-primary transition-colors">数据洞察</a>
+                <a href="#game" class="nav-link text-gray-700 hover:text-primary transition-colors">问答游戏</a>
+                <button id="manage-btn" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg transition-colors">
+                    内容管理
+                </button>
+            </nav>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="mobile-menu-btn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="py-2 text-gray-700 hover:text-primary transition-colors">首页</a>
+                <a href="#knowledge" class="py-2 text-gray-700 hover:text-primary transition-colors">科普知识</a>
+                <a href="#policies" class="py-2 text-gray-700 hover:text-primary transition-colors">政策会议</a>
+                <a href="#data" class="py-2 text-gray-700 hover:text-primary transition-colors">数据洞察</a>
+                <a href="#game" class="py-2 text-gray-700 hover:text-primary transition-colors">问答游戏</a>
+                <button id="mobile-manage-btn" class="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg transition-colors w-full">
+                    内容管理
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容 -->
+    <main>
+        <!-- 首页/英雄区域 -->
+        <section id="home" class="pt-24 pb-16 md:pt-32 md:pb-24 bg-gradient-to-br from-primary/5 to-secondary/10">
+            <div class="container mx-auto px-4">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-1/2 mb-10 md:mb-0">
+                        <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold text-dark leading-tight mb-4">
+                            探索天气的<span class="text-primary">奥秘</span>
+                        </h1>
+                        <p class="text-lg text-gray-600 mb-8 max-w-lg">
+                            了解气象知识，掌握天气变化规律，参与互动问答，探索大气科学的奇妙世界。
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <a href="#knowledge" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg transition-all shadow-lg hover:shadow-primary/20">
+                                开始探索 <i class="fa fa-arrow-right ml-2"></i>
+                            </a>
+                            <a href="#game" class="bg-white hover:bg-gray-50 text-primary border border-primary px-6 py-3 rounded-lg transition-all">
+                                玩问答游戏 <i class="fa fa-gamepad ml-2"></i>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="md:w-1/2 relative">
+                        <div class="relative z-10 rounded-xl overflow-hidden shadow-2xl">
+                            <img src="https://picsum.photos/id/164/800/600" alt="气象卫星云图" class="w-full h-auto">
+                        </div>
+                        <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-accent/20 rounded-full blur-3xl -z-10"></div>
+                        <div class="absolute -top-6 -left-6 w-40 h-40 bg-primary/20 rounded-full blur-3xl -z-10"></div>
+                    </div>
+                </div>
+                
+                <!-- 特色功能 -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+                    <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-book text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">气象知识库</h3>
+                        <p class="text-gray-600">全面的气象知识科普，从基础概念到复杂现象，深入浅出地解读气象奥秘。</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-file-text-o text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">政策与会议</h3>
+                        <p class="text-gray-600">公开重要的气象相关会议内容和政策讲话，了解行业发展方向和规范标准。</p>
+                    </div>
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-md card-hover">
+                        <div class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+                            <i class="fa fa-bar-chart text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">数据洞察</h3>
+                        <p class="text-gray-600">通过可视化图表展示气象业务数据，洞察气候变化趋势和规律。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 科普知识库 -->
+        <section id="knowledge" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">气象科普知识库</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">探索气象科学的基础知识，了解各种天气现象的形成原理和影响</p>
+                </div>
+                
+                <!-- 知识分类标签 -->
+                <div class="flex flex-wrap justify-center gap-3 mb-10">
+                    <button class="knowledge-tag active px-4 py-2 rounded-full bg-primary text-white" data-category="all">全部</button>
+                    <button class="knowledge-tag px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors" data-category="basic">基础概念</button>
+                    <button class="knowledge-tag px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors" data-category="phenomena">天气现象</button>
+                    <button class="knowledge-tag px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors" data-category="disasters">气象灾害</button>
+                    <button class="knowledge-tag px-4 py-2 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors" data-category="climate">气候变化</button>
+                </div>
+                
+                <!-- 知识卡片 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- 知识卡片1 -->
+                    <div class="knowledge-card bg-white rounded-xl overflow-hidden shadow-md card-hover" data-category="basic">
+                        <img src="https://picsum.photos/id/110/600/400" alt="大气结构示意图" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-primary/10 text-primary text-sm rounded-full mb-3">基础概念</div>
+                            <h3 class="text-xl font-semibold mb-2">大气的垂直结构</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">地球大气层从地面向上可分为对流层、平流层、中间层、热层和散逸层，每层都有其独特的物理特性和气象现象。</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium flex items-center">
+                                阅读详情 <i class="fa fa-angle-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 知识卡片2 -->
+                    <div class="knowledge-card bg-white rounded-xl overflow-hidden shadow-md card-hover" data-category="phenomena">
+                        <img src="https://picsum.photos/id/167/600/400" alt="雷暴形成过程" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full mb-3">天气现象</div>
+                            <h3 class="text-xl font-semibold mb-2">雷暴的形成与发展</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">雷暴是由强烈对流云产生的天气现象，常伴有闪电、雷鸣、强降水甚至冰雹，了解其形成机制有助于预测和防范。</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium flex items-center">
+                                阅读详情 <i class="fa fa-angle-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 知识卡片3 -->
+                    <div class="knowledge-card bg-white rounded-xl overflow-hidden shadow-md card-hover" data-category="disasters">
+                        <img src="https://picsum.photos/id/15/600/400" alt="台风卫星图像" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-red-100 text-red-600 text-sm rounded-full mb-3">气象灾害</div>
+                            <h3 class="text-xl font-semibold mb-2">台风的形成与防御</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">台风是发生在热带海洋上的强烈气旋，具有强大的破坏力。学习台风的形成条件和防御措施，能有效减少灾害损失。</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium flex items-center">
+                                阅读详情 <i class="fa fa-angle-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 知识卡片4 -->
+                    <div class="knowledge-card bg-white rounded-xl overflow-hidden shadow-md card-hover" data-category="climate">
+                        <img src="https://picsum.photos/id/137/600/400" alt="全球变暖示意图" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-green-100 text-green-600 text-sm rounded-full mb-3">气候变化</div>
+                            <h3 class="text-xl font-semibold mb-2">全球气候变暖及其影响</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">全球气候变暖是当前最受关注的环境问题之一，它对生态系统、农业生产和人类健康都产生着深远影响。</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium flex items-center">
+                                阅读详情 <i class="fa fa-angle-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 知识卡片5 -->
+                    <div class="knowledge-card bg-white rounded-xl overflow-hidden shadow-md card-hover" data-category="basic">
+                        <img src="https://picsum.photos/id/119/600/400" alt="气压系统示意图" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-primary/10 text-primary text-sm rounded-full mb-3">基础概念</div>
+                            <h3 class="text-xl font-semibold mb-2">气压系统与天气变化</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">高气压和低气压系统的移动和变化直接影响着天气状况，了解气压系统有助于理解和预测天气变化。</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium flex items-center">
+                                阅读详情 <i class="fa fa-angle-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- 知识卡片6 -->
+                    <div class="knowledge-card bg-white rounded-xl overflow-hidden shadow-md card-hover" data-category="phenomena">
+                        <img src="https://picsum.photos/id/235/600/400" alt="彩虹形成原理" class="w-full h-48 object-cover">
+                        <div class="p-6">
+                            <div class="inline-block px-3 py-1 bg-secondary/10 text-secondary text-sm rounded-full mb-3">天气现象</div>
+                            <h3 class="text-xl font-semibold mb-2">彩虹的光学原理</h3>
+                            <p class="text-gray-600 mb-4 line-clamp-3">彩虹是阳光通过空气中的水滴发生折射、反射形成的光学现象，了解其形成原理能让我们更好地欣赏这一自然奇观。</p>
+                            <a href="#" class="text-primary hover:text-primary/80 font-medium flex items-center">
+                                阅读详情 <i class="fa fa-angle-right ml-1"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-10">
+                    <button id="load-more-knowledge" class="px-6 py-3 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg transition-colors">
+                        加载更多 <i class="fa fa-refresh ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 政策与会议 -->
+        <section id="policies" class="py-16 md:py-24 bg-gray-50">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">政策与重要会议</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">了解气象领域的重要政策文件和会议精神，把握行业发展方向</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- 最新政策 -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-md p-6 h-full">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-semibold">最新政策文件</h3>
+                                <a href="#" class="text-primary hover:text-primary/80 text-sm">查看全部</a>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <!-- 政策项1 -->
+                                <div class="border-b border-gray-100 pb-5 last:border-0 last:pb-0">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="text-lg font-medium mb-2 hover:text-primary transition-colors cursor-pointer">《全国气象发展"十四五"规划》发布</h4>
+                                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">规划明确了"十四五"时期气象事业发展的指导思想、主要目标、重点任务和保障措施，为气象事业高质量发展提供了行动指南。</p>
+                                            <div class="flex items-center text-gray-500 text-sm">
+                                                <span><i class="fa fa-calendar-o mr-1"></i> 2023-06-15</span>
+                                                <span class="mx-3">|</span>
+                                                <span><i class="fa fa-file-pdf-o mr-1"></i> 政策文件</span>
+                                            </div>
+                                        </div>
+                                        <div class="ml-4">
+                                            <span class="px-2 py-1 bg-green-100 text-green-600 text-xs rounded">重要</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 政策项2 -->
+                                <div class="border-b border-gray-100 pb-5 last:border-0 last:pb-0">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="text-lg font-medium mb-2 hover:text-primary transition-colors cursor-pointer">《气象灾害防御条例》修订版实施</h4>
+                                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">修订后的条例进一步明确了各方在气象灾害防御中的职责，完善了预警信息发布机制，强化了应急处置措施。</p>
+                                            <div class="flex items-center text-gray-500 text-sm">
+                                                <span><i class="fa fa-calendar-o mr-1"></i> 2023-04-01</span>
+                                                <span class="mx-3">|</span>
+                                                <span><i class="fa fa-file-text-o mr-1"></i> 法规条例</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 政策项3 -->
+                                <div class="border-b border-gray-100 pb-5 last:border-0 last:pb-0">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <h4 class="text-lg font-medium mb-2 hover:text-primary transition-colors cursor-pointer">《关于加强基层气象防灾减灾能力建设的意见》</h4>
+                                            <p class="text-gray-600 text-sm mb-3 line-clamp-2">意见提出要健全基层气象防灾减灾组织体系，提升监测预警能力，加强科普宣传教育，提高基层应对气象灾害的能力。</p>
+                                            <div class="flex items-center text-gray-500 text-sm">
+                                                <span><i class="fa fa-calendar-o mr-1"></i> 2023-02-20</span>
+                                                <span class="mx-3">|</span>
+                                                <span><i class="fa fa-file-text-o mr-1"></i> 指导意见</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 重要会议 -->
+                    <div>
+                        <div class="bg-white rounded-xl shadow-md p-6 h-full">
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-xl font-semibold">重要会议</h3>
+                                <a href="#" class="text-primary hover:text-primary/80 text-sm">查看全部</a>
+                            </div>
+                            
+                            <div class="space-y-5">
+                                <!-- 会议1 -->
+                                <div class="relative pl-8 pb-5 border-l-2 border-primary">
+                                    <div class="absolute left-[-9px] top-0 w-4 h-4 bg-primary rounded-full"></div>
+                                    <h4 class="text-lg font-medium mb-1 hover:text-primary transition-colors cursor-pointer">全国气象工作会议</h4>
+                                    <p class="text-gray-600 text-sm mb-2">总结上一年工作，部署新一年任务</p>
+                                    <div class="text-gray-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2023-01-15</div>
+                                </div>
+                                
+                                <!-- 会议2 -->
+                                <div class="relative pl-8 pb-5 border-l-2 border-gray-200">
+                                    <div class="absolute left-[-9px] top-0 w-4 h-4 bg-gray-200 rounded-full"></div>
+                                    <h4 class="text-lg font-medium mb-1 hover:text-primary transition-colors cursor-pointer">气候变化国际研讨会</h4>
+                                    <p class="text-gray-600 text-sm mb-2">探讨全球气候变化趋势及应对策略</p>
+                                    <div class="text-gray-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2022-11-28</div>
+                                </div>
+                                
+                                <!-- 会议3 -->
+                                <div class="relative pl-8 pb-5 border-l-2 border-gray-200">
+                                    <div class="absolute left-[-9px] top-0 w-4 h-4 bg-gray-200 rounded-full"></div>
+                                    <h4 class="text-lg font-medium mb-1 hover:text-primary transition-colors cursor-pointer">气象科技创新大会</h4>
+                                    <p class="text-gray-600 text-sm mb-2">展示气象科技最新成果，推动技术应用</p>
+                                    <div class="text-gray-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2022-09-10</div>
+                                </div>
+                                
+                                <!-- 会议4 -->
+                                <div class="relative pl-8 border-l-2 border-gray-200">
+                                    <div class="absolute left-[-9px] top-0 w-4 h-4 bg-gray-200 rounded-full"></div>
+                                    <h4 class="text-lg font-medium mb-1 hover:text-primary transition-colors cursor-pointer">气象服务产业发展论坛</h4>
+                                    <p class="text-gray-600 text-sm mb-2">探讨气象服务市场化发展路径</p>
+                                    <div class="text-gray-500 text-sm"><i class="fa fa-calendar-o mr-1"></i> 2022-07-05</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 数据洞察 -->
+        <section id="data" class="py-16 md:py-24 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">气象数据洞察</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">通过可视化图表了解气象数据趋势，洞察气候变化规律</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- 温度变化图表 -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">近十年平均气温变化趋势</h3>
+                        <div class="h-80">
+                            <canvas id="temperatureChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 降水量图表 -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">各季节降水量分布</h3>
+                        <div class="h-80">
+                            <canvas id="precipitationChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 极端天气统计 -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-4">近五年极端天气事件统计</h3>
+                        <div class="h-80">
+                            <canvas id="extremeWeatherChart"></canvas>
+                        </div>
+                    </div>
+                    
+                    <!-- 气候指标卡片 -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-6">主要气候指标</h3>
+                        <div class="grid grid-cols-2 gap-6">
+                            <!-- 指标1 -->
+                            <div class="bg-gray-50 rounded-lg p-5 text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">15.6°C</div>
+                                <div class="text-gray-600">年平均气温</div>
+                                <div class="mt-2 text-sm text-green-600"><i class="fa fa-arrow-up"></i> 较去年上升0.3°C</div>
+                            </div>
+                            
+                            <!-- 指标2 -->
+                            <div class="bg-gray-50 rounded-lg p-5 text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">826mm</div>
+                                <div class="text-gray-600">年降水量</div>
+                                <div class="mt-2 text-sm text-red-600"><i class="fa fa-arrow-down"></i> 较去年下降5%</div>
+                            </div>
+                            
+                            <!-- 指标3 -->
+                            <div class="bg-gray-50 rounded-lg p-5 text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">236天</div>
+                                <div class="text-gray-600">优良天数</div>
+                                <div class="mt-2 text-sm text-green-600"><i class="fa fa-arrow-up"></i> 较去年增加12天</div>
+                            </div>
+                            
+                            <!-- 指标4 -->
+                            <div class="bg-gray-50 rounded-lg p-5 text-center">
+                                <div class="text-3xl font-bold text-primary mb-2">7次</div>
+                                <div class="text-gray-600">极端天气事件</div>
+                                <div class="mt-2 text-sm text-red-600"><i class="fa fa-arrow-up"></i> 较去年增加2次</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 问答游戏 -->
+        <section id="game" class="py-16 md:py-24 bg-gradient-to-br from-primary/5 to-secondary/10">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold text-dark mb-4">气象知识问答游戏</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">通过互动问答加深对气象知识的理解和记忆，挑战你的气象知识水平</p>
+                </div>
+                
+                <div class="max-w-3xl mx-auto">
+                    <!-- 游戏界面 -->
+                    <div id="game-container" class="bg-white rounded-xl shadow-lg p-6 md:p-8">
+                        <!-- 游戏状态 -->
+                        <div class="flex justify-between items-center mb-6">
+                            <div>
+                                <span class="text-gray-600">得分：</span>
+                                <span id="score" class="text-xl font-bold text-primary">0</span>
+                            </div>
+                            <div>
+                                <span class="text-gray-600">问题：</span>
+                                <span id="current-question" class="text-xl font-bold text-primary">1</span>
+                                <span class="text-gray-600">/</span>
+                                <span id="total-questions" class="text-gray-600">5</span>
+                            </div>
+                        </div>
+                        
+                        <!-- 问题区域 -->
+                        <div class="mb-8">
+                            <h3 id="question-text" class="text-xl md:text-2xl font-semibold mb-6">下列哪种云通常与雷暴天气相关？</h3>
+                            
+                            <!-- 选项列表 -->
+                            <div class="space-y-3">
+                                <div class="answer-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="answer" value="A" class="mr-3">
+                                        <span>A. 卷云</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="answer-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="answer" value="B" class="mr-3">
+                                        <span>B. 积雨云</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="answer-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="answer" value="C" class="mr-3">
+                                        <span>C. 层云</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="answer-option border border-gray-200 rounded-lg p-4 hover:bg-gray-50 cursor-pointer transition-colors">
+                                    <label class="flex items-center cursor-pointer">
+                                        <input type="radio" name="answer" value="D" class="mr-3">
+                                        <span>D. 高层云</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 操作按钮 -->
+                        <div class="flex justify-between">
+                            <button id="prev-question" class="px-5 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors" disabled>
+                                <i class="fa fa-angle-left mr-1"></i> 上一题
+                            </button>
+                            <button id="next-question" class="px-5 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                下一题 <i class="fa fa-angle-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 游戏结束界面 (默认隐藏) -->
+                    <div id="game-result" class="hidden bg-white rounded-xl shadow-lg p-6 md:p-8 text-center">
+                        <div class="text-5xl mb-4">
+                            <i class="fa fa-trophy text-yellow-500"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">游戏结束！</h3>
+                        <p class="text-gray-600 mb-4">你的最终得分是：<span id="final-score" class="text-2xl font-bold text-primary">0</span>/<span id="max-score">5</span></p>
+                        <div class="mb-6">
+                            <div class="w-full bg-gray-200 rounded-full h-4">
+                                <div id="score-bar" class="bg-primary h-4 rounded-full" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <button id="restart-game" class="px-6 py-3 bg-primary hover:bg-primary/90 text-white rounded-lg transition-colors">
+                            重新开始 <i class="fa fa-refresh ml-1"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- 问题编辑按钮 -->
+                    <div class="text-center mt-6">
+                        <button id="edit-questions" class="px-5 py-2 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg transition-colors">
+                            <i class="fa fa-pencil mr-1"></i> 编辑问题
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 内容管理模态框 (默认隐藏) -->
+    <div id="manage-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+            <!-- 模态框头部 -->
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-xl font-bold">内容管理</h3>
+                <button id="close-manage-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- 管理选项卡 -->
+            <div class="border-b border-gray-100">
+                <div class="flex">
+                    <button class="manage-tab active px-6 py-3 font-medium text-primary border-b-2 border-primary" data-tab="knowledge">科普知识</button>
+                    <button class="manage-tab px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="policies">政策会议</button>
+                    <button class="manage-tab px-6 py-3 font-medium text-gray-500 hover:text-gray-700" data-tab="game-questions">问答题目</button>
+                </div>
+            </div>
+            
+            <!-- 管理内容区域 -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <!-- 科普知识管理 (默认显示) -->
+                <div class="manage-content active" id="knowledge-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <h4 class="text-lg font-semibold">科普知识管理</h4>
+                        <button id="add-knowledge" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-plus mr-1"></i> 新增知识
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full">
+                            <thead>
+                                <tr class="bg-gray-50">
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">标题</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">分类</th>
+                                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">发布时间</th>
+                                    <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-4 py-3 whitespace-nowrap">大气的垂直结构</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <span class="px-2 py-1 bg-primary/10 text-primary text-xs rounded-full">基础概念</span>
+                                    </td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">2023-05-10</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+                                        <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                        <button class="text-red-500 hover:text-red-700">删除</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 whitespace-nowrap">雷暴的形成与发展</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <span class="px-2 py-1 bg-secondary/10 text-secondary text-xs rounded-full">天气现象</span>
+                                    </td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">2023-04-25</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+                                        <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                        <button class="text-red-500 hover:text-red-700">删除</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-4 py-3 whitespace-nowrap">台风的形成与防御</td>
+                                    <td class="px-4 py-3 whitespace-nowrap">
+                                        <span class="px-2 py-1 bg-red-100 text-red-600 text-xs rounded-full">气象灾害</span>
+                                    </td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-500">2023-04-18</td>
+                                    <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+                                        <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                        <button class="text-red-500 hover:text-red-700">删除</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- 政策会议管理 (默认隐藏) -->
+                <div class="manage-content hidden" id="policies-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <h4 class="text-lg font-semibold">政策会议管理</h4>
+                        <div class="space-x-2">
+                            <button id="add-policy" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                                <i class="fa fa-plus mr-1"></i> 新增政策
+                            </button>
+                            <button id="add-meeting" class="px-4 py-2 bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors">
+                                <i class="fa fa-plus mr-1"></i> 新增会议
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 政策列表 -->
+                    <div class="mb-8">
+                        <h5 class="font-medium mb-3">政策文件</h5>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full">
+                                <thead>
+                                    <tr class="bg-gray-50">
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">标题</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">类型</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">发布时间</th>
+                                        <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-4 py-3">《全国气象发展"十四五"规划》发布</td>
+                                        <td class="px-4 py-3">政策文件</td>
+                                        <td class="px-4 py-3 text-sm text-gray-500">2023-06-15</td>
+                                        <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+                                            <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">删除</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">《气象灾害防御条例》修订版实施</td>
+                                        <td class="px-4 py-3">法规条例</td>
+                                        <td class="px-4 py-3 text-sm text-gray-500">2023-04-01</td>
+                                        <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+                                            <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">删除</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- 会议列表 -->
+                    <div>
+                        <h5 class="font-medium mb-3">会议记录</h5>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full">
+                                <thead>
+                                    <tr class="bg-gray-50">
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">会议名称</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">内容简介</th>
+                                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">召开时间</th>
+                                        <th class="px-4 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white divide-y divide-gray-200">
+                                    <tr>
+                                        <td class="px-4 py-3">全国气象工作会议</td>
+                                        <td class="px-4 py-3">总结上一年工作，部署新一年任务</td>
+                                        <td class="px-4 py-3 text-sm text-gray-500">2023-01-15</td>
+                                        <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+                                            <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">删除</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="px-4 py-3">气候变化国际研讨会</td>
+                                        <td class="px-4 py-3">探讨全球气候变化趋势及应对策略</td>
+                                        <td class="px-4 py-3 text-sm text-gray-500">2022-11-28</td>
+                                        <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+                                            <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                            <button class="text-red-500 hover:text-red-700">删除</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 问答题目管理 (默认隐藏) -->
+                <div class="manage-content hidden" id="game-questions-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <h4 class="text-lg font-semibold">问答题目管理</h4>
+                        <button id="add-question" class="px-4 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                            <i class="fa fa-plus mr-1"></i> 新增题目
+                        </button>
+                    </div>
+                    
+                    <div class="space-y-6">
+                        <!-- 题目1 -->
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="font-medium">1. 下列哪种云通常与雷暴天气相关？</div>
+                                <div>
+                                    <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                    <button class="text-red-500 hover:text-red-700">删除</button>
+                                </div>
+                            </div>
+                            <div class="ml-4 space-y-2">
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">A.</span>
+                                    <span>卷云</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">B.</span>
+                                    <span class="font-medium text-green-600">积雨云 <span class="text-xs bg-green-100 px-1 rounded">(正确答案)</span></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">C.</span>
+                                    <span>层云</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">D.</span>
+                                    <span>高层云</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 题目2 -->
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="font-medium">2. 台风一般形成于哪个海域？</div>
+                                <div>
+                                    <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                    <button class="text-red-500 hover:text-red-700">删除</button>
+                                </div>
+                            </div>
+                            <div class="ml-4 space-y-2">
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">A.</span>
+                                    <span class="font-medium text-green-600">热带海洋 <span class="text-xs bg-green-100 px-1 rounded">(正确答案)</span></span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">B.</span>
+                                    <span>温带大陆</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">C.</span>
+                                    <span>寒带海洋</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">D.</span>
+                                    <span>高原地区</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 题目3 -->
+                        <div class="border border-gray-200 rounded-lg p-5">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="font-medium">3. 下列哪个不是气象灾害？</div>
+                                <div>
+                                    <button class="text-primary hover:text-primary/80 mr-3">编辑</button>
+                                    <button class="text-red-500 hover:text-red-700">删除</button>
+                                </div>
+                            </div>
+                            <div class="ml-4 space-y-2">
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">A.</span>
+                                    <span>暴雨</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">B.</span>
+                                    <span>地震</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">C.</span>
+                                    <span>干旱</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <span class="w-6 inline-block">D.</span>
+                                    <span class="font-medium text-green-600">沙尘暴 <span class="text-xs bg-green-100 px-1 rounded">(正确答案)</span></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新增/编辑内容模态框 (默认隐藏) -->
+    <div id="edit-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-hidden flex flex-col">
+            <!-- 模态框头部 -->
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-xl font-bold" id="edit-modal-title">新增科普知识</h3>
+                <button id="close-edit-modal" class="text-gray-500 hover:text-gray-700">
+                    <i class="fa fa-times text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- 表单内容 -->
+            <div class="flex-1 overflow-y-auto p-6">
+                <form id="edit-form">
+                    <!-- 通用字段 -->
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="title">标题</label>
+                        <input type="text" id="title" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="请输入标题">
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="category">分类</label>
+                        <select id="category" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                            <option value="">请选择分类</option>
+                            <option value="basic">基础概念</option>
+                            <option value="phenomena">天气现象</option>
+                            <option value="disasters">气象灾害</option>
+                            <option value="climate">气候变化</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="content">内容</label>
+                        <textarea id="content" rows="6" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" placeholder="请输入内容"></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2" for="image">图片</label>
+                        <input type="file" id="image" class="w-full text-gray-500">
+                    </div>
+                </form>
+            </div>
+            
+            <!-- 底部按钮 -->
+            <div class="p-6 border-t border-gray-100 flex justify-end space-x-3">
+                <button id="cancel-edit" class="px-5 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                    取消
+                </button>
+                <button id="save-edit" class="px-5 py-2 bg-primary text-white rounded-lg hover:bg-primary/90 transition-colors">
+                    保存
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-cloud text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">气象科普网</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">探索天气的奥秘，普及气象科学知识，提高公众气象防灾减灾意识。</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-weibo"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-wechat"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fa fa-youtube-play"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-colors">首页</a></li>
+                        <li><a href="#knowledge" class="text-gray-400 hover:text-white transition-colors">科普知识</a></li>
+                        <li><a href="#policies" class="text-gray-400 hover:text-white transition-colors">政策会议</a></li>
+                        <li><a href="#data" class="text-gray-400 hover:text-white transition-colors">数据洞察</a></li>
+                        <li><a href="#game" class="text-gray-400 hover:text-white transition-colors">问答游戏</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">相关资源</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">国家气象局</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">气象数据中心</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">防灾减灾指南</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">气象科普视频</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">学术期刊</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">联系我们</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker text-primary mt-1 mr-3"></i>
+                            <span class="text-gray-400">北京市海淀区中关村南大街5号</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone text-primary mr-3"></i>
+                            <span class="text-gray-400">010-12345678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope text-primary mr-3"></i>
+                            <span class="text-gray-400">contact@qxkepu.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-500 text-sm">
+                <p>© 2023 气象科普网 版权所有 | 京ICP备12345678号</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow');
+            }
+        });
+        
+        // 移动端菜单切换
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动菜单
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+        
+        // 科普知识分类筛选
+        const knowledgeTags = document.querySelectorAll('.knowledge-tag');
+        const knowledgeCards = document.querySelectorAll('.knowledge-card');
+        
+        knowledgeTags.forEach(tag => {
+            tag.addEventListener('click', function() {
+                // 更新标签样式
+                knowledgeTags.forEach(t => {
+                    t.classList.remove('active', 'bg-primary', 'text-white');
+                    t.classList.add('bg-gray-100');
+                });
+                this.classList.add('active', 'bg-primary', 'text-white');
+                this.classList.remove('bg-gray-100');
+                
+                const category = this.getAttribute('data-category');
+                
+                // 筛选卡片
+                knowledgeCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+        
+        // 内容管理模态框
+        const manageModal = document.getElementById('manage-modal');
+        
+        document.getElementById('manage-btn').addEventListener('click', function() {
+            manageModal.classList.remove('hidden');
+        });
+        
+        document.getElementById('mobile-manage-btn').addEventListener('click', function() {
+            manageModal.classList.remove('hidden');
+        });
+        
+        document.getElementById('close-manage-modal').addEventListener('click', function() {
+            manageModal.classList.add('hidden');
+        });
+        
+        // 管理选项卡切换
+        const manageTabs = document.querySelectorAll('.manage-tab');
+        const manageContents = document.querySelectorAll('.manage-content');
+        
+        manageTabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // 更新选项卡样式
+                manageTabs.forEach(t => {
+                    t.classList.remove('active', 'text-primary', 'border-primary', 'border-b-2');
+                    t.classList.add('text-gray-500');
+                });
+                this.classList.add('active', 'text-primary', 'border-primary', 'border-b-2');
+                this.classList.remove('text-gray-500');
+                
+                // 切换内容
+                manageContents.forEach(content => {
+                    content.classList.add('hidden');
+                    content.classList.remove('active');
+                });
+                document.getElementById(`${tabId}-content`).classList.remove('hidden');
+                document.getElementById(`${tabId}-content`).classList.add('active');
+            });
+        });
+        
+        // 编辑模态框
+        const editModal = document.getElementById('edit-modal');
+        
+        // 打开编辑模态框的按钮
+        document.getElementById('add-knowledge').addEventListener('click', function() {
+            document.getElementById('edit-modal-title').textContent = '新增科普知识';
+            editModal.classList.remove('hidden');
+        });
+        
+        document.getElementById('add-policy').addEventListener('click', function() {
+            document.getElementById('edit-modal-title').textContent = '新增政策文件';
+            editModal.classList.remove('hidden');
+        });
+        
+        document.getElementById('add-meeting').addEventListener('click', function() {
+            document.getElementById('edit-modal-title').textContent = '新增会议记录';
+            editModal.classList.remove('hidden');
+        });
+        
+        document.getElementById('add-question').addEventListener('click', function() {
+            document.getElementById('edit-modal-title').textContent = '新增问答题目';
+            editModal.classList.remove('hidden');
+        });
+        
+        document.getElementById('edit-questions').addEventListener('click', function() {
+            manageModal.classList.remove('hidden');
+            // 切换到问答题目管理选项卡
+            manageTabs.forEach(t => {
+                t.classList.remove('active', 'text-primary', 'border-primary', 'border-b-2');
+                t.classList.add('text-gray-500');
+            });
+            document.querySelector('.manage-tab[data-tab="game-questions"]').classList.add('active', 'text-primary', 'border-primary', 'border-b-2');
+            document.querySelector('.manage-tab[data-tab="game-questions"]').classList.remove('text-gray-500');
+            
+            manageContents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('active');
+            });
+            document.getElementById('game-questions-content').classList.remove('hidden');
+            document.getElementById('game-questions-content').classList.add('active');
+        });
+        
+        // 关闭编辑模态框
+        document.getElementById('close-edit-modal').addEventListener('click', function() {
+            editModal.classList.add('hidden');
+        });
+        
+        document.getElementById('cancel-edit').addEventListener('click', function() {
+            editModal.classList.add('hidden');
+        });
+        
+        document.getElementById('save-edit').addEventListener('click', function() {
+            // 模拟保存操作
+            alert('内容已保存！');
+            editModal.classList.add('hidden');
+        });
+        
+        // 问答游戏逻辑
+        let currentQuestionIndex = 0;
+        let score = 0;
+        
+        // 示例问题数据
+        const questions = [
+            {
+                text: "下列哪种云通常与雷暴天气相关？",
+                options: ["A. 卷云", "B. 积雨云", "C. 层云", "D. 高层云"],
+                correctAnswer: "B"
+            },
+            {
+                text: "台风一般形成于哪个海域？",
+                options: ["A. 热带海洋", "B. 温带大陆", "C. 寒带海洋", "D. 高原地区"],
+                correctAnswer: "A"
+            },
+            {
+                text: "下列哪个不是气象灾害？",
+                options: ["A. 暴雨", "B. 地震", "C. 干旱", "D. 沙尘暴"],
+                correctAnswer: "B"
+            },
+            {
+                text: "气温在垂直方向上随高度增加而降低的大气层是？",
+                options: ["A. 平流层", "B. 对流层", "C. 中间层", "D. 热层"],
+                correctAnswer: "B"
+            },
+            {
+                text: "彩虹的形成主要是由于光的什么现象？",
+                options: ["A. 反射", "B. 折射", "C. 散射", "D. 干涉"],
+                correctAnswer: "B"
+            }
+        ];
+        
+        // 更新问题显示
+        function updateQuestionDisplay() {
+            const question = questions[currentQuestionIndex];
+            document.getElementById('question-text').textContent = question.text;
+            
+            // 更新选项
+            const options = document.querySelectorAll('.answer-option input');
+            const optionLabels = document.querySelectorAll('.answer-option span');
+            
+            options.forEach((option, index) => {
+                option.value = String.fromCharCode(65 + index); // A, B, C, D
+                optionLabels[index].textContent = question.options[index];
+                option.checked = false;
+            });
+            
+            // 更新问题计数
+            document.getElementById('current-question').textContent = currentQuestionIndex + 1;
+            document.getElementById('total-questions').textContent = questions.length;
+            
+            // 更新按钮状态
+            document.getElementById('prev-question').disabled = currentQuestionIndex === 0;
+            document.getElementById('next-question').textContent = currentQuestionIndex === questions.length - 1 ? 
+                "提交答案" : "下一题";
+            document.getElementById('next-question').innerHTML = currentQuestionIndex === questions.length - 1 ? 
+                "提交答案 <i class='fa fa-check ml-1'></i>" : "下一题 <i class='fa fa-angle-right ml-1'></i>";
+        }
+        
+        // 下一题按钮
+        document.getElementById('next-question').addEventListener('click', function() {
+            // 检查是否选择了答案
+            const selectedOption = document.querySelector('.answer-option input:checked');
+            if (!selectedOption) {
+                alert('请选择一个答案');
+                return;
+            }
+            
+            // 检查答案是否正确
+            if (selectedOption.value === questions[currentQuestionIndex].correctAnswer) {
+                score++;
+                document.getElementById('score').textContent = score;
+            }
+            
+            // 检查是否是最后一题
+            if (currentQuestionIndex === questions.length - 1) {
+                // 显示结果
+                document.getElementById('game-container').classList.add('hidden');
+                document.getElementById('game-result').classList.remove('hidden');
+                document.getElementById('final-score').textContent = score;
+                document.getElementById('max-score').textContent = questions.length;
+                document.getElementById('score-bar').style.width = `${(score / questions.length) * 100}%`;
+            } else {
+                // 下一题
+                currentQuestionIndex++;
+                updateQuestionDisplay();
+            }
+        });
+        
+        // 上一题按钮
+        document.getElementById('prev-question').addEventListener('click', function() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                updateQuestionDisplay();
+            }
+        });
+        
+        // 重新开始游戏
+        document.getElementById('restart-game').addEventListener('click', function() {
+            currentQuestionIndex = 0;
+            score = 0;
+            document.getElementById('score').textContent = score;
+            document.getElementById('game-result').classList.add('hidden');
+            document.getElementById('game-container').classList.remove('hidden');
+            updateQuestionDisplay();
+        });
+        
+        // 数据可视化图表
+        window.addEventListener('load', function() {
+            // 温度变化图表
+            const tempCtx = document.getElementById('temperatureChart').getContext('2d');
+            new Chart(tempCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022'],
+                    datasets: [{
+                        label: '年平均气温 (°C)',
+                        data: [14.2, 14.5, 14.8, 15.1, 14.9, 15.0, 15.2, 15.3, 15.5, 15.6],
+                        borderColor: '#165DFF',
+                        backgroundColor: 'rgba(22, 93, 255, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 14,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + '°C';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 降水量图表
+            const precipCtx = document.getElementById('precipitationChart').getContext('2d');
+            new Chart(precipCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['春季', '夏季', '秋季', '冬季'],
+                    datasets: [{
+                        label: '平均降水量 (mm)',
+                        data: [180, 420, 160, 66],
+                        backgroundColor: [
+                            'rgba(54, 191, 250, 0.7)',
+                            'rgba(22, 93, 255, 0.7)',
+                            'rgba(15, 198, 194, 0.7)',
+                            'rgba(102, 16, 242, 0.7)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + 'mm';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 极端天气图表
+            const extremeCtx = document.getElementById('extremeWeatherChart').getContext('2d');
+            new Chart(extremeCtx, {
+                type: 'polarArea',
+                data: {
+                    labels: ['暴雨', '台风', '高温', '冰雹', '沙尘暴'],
+                    datasets: [{
+                        data: [12, 5, 18, 7, 4],
+                        backgroundColor: [
+                            'rgba(22, 93, 255, 0.7)',
+                            'rgba(102, 16, 242, 0.7)',
+                            'rgba(242, 16, 59, 0.7)',
+                            'rgba(255, 159, 64, 0.7)',
+                            'rgba(153, 102, 255, 0.7)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'right',
+                        }
+                    }
+                }
+            });
+            
+            // 初始化问题显示
+            updateQuestionDisplay();
+        });
+    </script>
+</body>
+</html>
